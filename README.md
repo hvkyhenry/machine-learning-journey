@@ -1,55 +1,120 @@
 # Machine Learning Journey
 
-A comprehensive documentation of my machine learning learning journey through the ALX programme. This repository contains weekly projects, exercises, and notes as I progress through various machine learning concepts.
+A comprehensive portfolio documenting my machine learning education through the ALX programme. This repository showcases hands-on projects, exercises, and real-world applications demonstrating proficiency in regression analysis, tree-based methods, and ensemble learning.
+
+## Skills & Competencies
+
+### Statistical Modelling
+- Simple & Multiple Linear Regression
+- Ridge & LASSO Regularisation
+- Decision Trees & Random Forests
+- Ensemble Methods (Bagging, Boosting, Stacking)
+
+### Data Engineering
+- SQL Database Integration (SQLAlchemy)
+- ETL Pipeline Development
+- Data Validation & Testing (pytest)
+- Production-grade Logging
+
+### Technical Proficiency
+- Python (pandas, numpy, scikit-learn, statsmodels)
+- Jupyter Notebooks
+- Git Version Control
+- Object-Oriented Programming
 
 ## Repository Structure
 
 ```
 machine-learning-journey/
-├── week-01-simple-linear-regression/
-├── week-02-multiple-linear-regression/
-├── cheat-sheets/
+├── week-01-simple-linear-regression/     # Foundations
+├── week-02-mlr-variableselection-regularisation/  # Advanced Regression
+├── week-03-decision-trees-random-forests/  # Tree-Based Methods
+├── Linear_regression_final_exam/          # Capstone Assessment
+├── cheat-sheets/                          # Quick Reference Guides
 └── README.md
 ```
 
 ## Learning Progress
 
-### Week 1: Simple Linear Regression
-- Introduction to Simple Linear Regression
-- Least Squares Regression
-- Train-Test Split methodology
-- Model performance testing
+### Module 1: Regression Analysis (Completed)
 
-### Week 2: Multiple Linear Regression & Regularization
-- Multiple Linear Regression fundamentals
-- Advanced regression analysis
-- Regularization techniques (Ridge, LASSO)
-- Data scaling and standardization
-- Variable selection strategies
-- Model persistence (saving/loading models)
+| Week | Topic | Key Skills |
+|------|-------|-----------|
+| **Week 1** | Simple Linear Regression | Least squares, train-test split, R², MSE, RMSE |
+| **Week 2** | Multiple Linear Regression & Regularisation | Variable selection, dummy encoding, Ridge, LASSO, multicollinearity |
+| **Week 3** | Decision Trees & Ensemble Methods | Tree visualisation, random forests, bagging, boosting, feature importance |
+| **Final Exam** | Agricultural Yield Prediction | End-to-end ML pipeline, statistical interpretation, regularisation tuning |
 
-## Technologies & Tools
+## Featured Projects
 
-- Python 3.x
-- Jupyter Notebook
-- Scikit-learn
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
+### Agricultural Yield Prediction Pipeline
+*Location: `Linear_regression_final_exam/`*
 
-## Weekly Updates
+A complete machine learning solution for predicting crop yields:
+- **Data Ingestion**: SQLite database integration with SQLAlchemy
+- **Data Processing**: OOP-based pipeline with configurable parameters
+- **Feature Engineering**: Dummy encoding, weather data integration
+- **Model Building**: OLS, Ridge, and LASSO regression
+- **Validation**: pytest test suite for data quality assurance
 
-This repository is updated weekly with new learning materials, completed exercises, and project implementations.
+### Key Techniques Demonstrated
+```python
+# Example: Building a regularised regression model
+from sklearn.linear_model import Ridge, Lasso
+from sklearn.preprocessing import StandardScaler
 
-## About
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X_train)
 
-This repository is part of my journey through the ALX Machine Learning Track, where I document my progress and share my implementations of various machine learning algorithms and techniques.
+ridge_model = Ridge(alpha=1.0)
+ridge_model.fit(X_scaled, y_train)
+```
 
-## Contact
+## Technical Skills Matrix
 
-Feel free to explore the code and reach out if you have any questions or suggestions!
+| Category | Technologies |
+|----------|-------------|
+| **Languages** | Python 3.x |
+| **ML Libraries** | scikit-learn, statsmodels |
+| **Data Processing** | pandas, numpy |
+| **Visualisation** | matplotlib, seaborn |
+| **Database** | SQLite, SQLAlchemy |
+| **Testing** | pytest |
+| **Version Control** | Git, GitHub |
+
+## Model Performance Metrics Covered
+
+- **R-squared (R²)**: Coefficient of determination
+- **Mean Squared Error (MSE)**: Average squared residuals
+- **Root Mean Squared Error (RMSE)**: Interpretable error metric
+- **F-statistic**: Overall model significance
+- **p-values**: Individual coefficient significance
+- **VIF**: Variance Inflation Factor for multicollinearity
+
+## What I Can Do
+
+1. **Build Predictive Models**: From simple linear regression to complex ensemble methods
+2. **Process Real-World Data**: SQL ingestion, cleaning, transformation, and validation
+3. **Select Optimal Features**: Using correlation analysis, p-values, and variance thresholds
+4. **Prevent Overfitting**: Through regularisation (Ridge/LASSO) and ensemble techniques
+5. **Interpret Results**: Statistical significance, coefficient meaning, model diagnostics
+6. **Write Production Code**: Modular, tested, and well-documented Python code
+
+## Continuous Learning
+
+This repository is actively updated as I progress through:
+- [ ] Classification algorithms
+- [ ] Clustering techniques
+- [ ] Neural networks & deep learning
+- [ ] Natural language processing
+- [ ] Computer vision
+
+## Connect With Me
+
+I'm actively seeking opportunities in data science and machine learning. Feel free to explore my code and reach out!
 
 ---
 
-Last Updated: January 2026
+**Last Updated**: February 2026
+
+*This repository is part of the ALX Machine Learning Track, demonstrating practical implementation of machine learning algorithms and data engineering best practices.*

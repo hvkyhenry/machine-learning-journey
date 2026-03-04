@@ -1,74 +1,105 @@
 # Machine Learning Journey
 
-A comprehensive portfolio documenting my machine learning education through the ALX programme. This repository showcases hands-on projects, exercises, and real-world applications demonstrating proficiency in regression analysis, tree-based methods, and ensemble learning.
+A growing portfolio documenting my machine learning education through the ALX programme. This repository tracks my hands-on progress across supervised learning, classification, natural language processing, and beyond — with real-world datasets and production-quality code throughout.
+
+---
 
 ## Skills & Competencies
 
-### Statistical Modelling
-- Simple & Multiple Linear Regression
-- Ridge & LASSO Regularisation
-- Decision Trees & Random Forests
-- Ensemble Methods (Bagging, Boosting, Stacking)
+### Machine Learning
+- Regression: Linear, Multiple, Ridge, LASSO
+- Classification: Logistic Regression, Decision Trees, Random Forests, SVMs, KNN
+- Ensemble Methods: Bagging, Boosting, Stacking, Voting
+- Natural Language Processing: Bag-of-Words, N-grams, CountVectorizer, Chi-squared testing
 
 ### Data Engineering
-- SQL Database Integration (SQLAlchemy)
-- ETL Pipeline Development
+- SQL Database Integration (SQLAlchemy, SQLite)
+- ETL Pipeline Development with OOP
 - Data Validation & Testing (pytest)
 - Production-grade Logging
 
 ### Technical Proficiency
-- Python (pandas, numpy, scikit-learn, statsmodels)
+- Python (pandas, numpy, scikit-learn, statsmodels, nltk)
 - Jupyter Notebooks
-- Git Version Control
+- Git & GitHub
 - Object-Oriented Programming
+- Statistical Hypothesis Testing
+
+---
 
 ## Repository Structure
 
 ```
 machine-learning-journey/
-├── week-01-simple-linear-regression/     # Foundations
-├── week-02-mlr-variableselection-regularisation/  # Advanced Regression
-├── week-03-decision-trees-random-forests/  # Tree-Based Methods
-├── Linear_regression_final_exam/          # Capstone Assessment
-├── cheat-sheets/                          # Quick Reference Guides
+├── week-01-simple-linear-regression/             # Regression foundations
+├── week-02-mlr-variableselection-regularisation/ # Advanced regression & regularisation
+├── week-03-decision-trees-random-forests/        # Tree-based methods (regression)
+├── Linear_regression_final_exam/                 # Regression module capstone
+├── week-05-logistic-regression/                  # Binary classification
+├── week-06-natural-language-processing/          # Text feature extraction & NLP
+├── week-07-decision-trees-SVM-KNN/               # SVMs, KNN & classification trees
+├── cheat-sheets/                                 # Quick reference guides
 └── README.md
 ```
 
+---
+
 ## Learning Progress
 
-### Module 1: Regression Analysis (Completed)
+### Module 1: Regression Analysis — COMPLETED
 
 | Week | Topic | Key Skills |
 |------|-------|-----------|
 | **Week 1** | Simple Linear Regression | Least squares, train-test split, R², MSE, RMSE |
 | **Week 2** | Multiple Linear Regression & Regularisation | Variable selection, dummy encoding, Ridge, LASSO, multicollinearity |
-| **Week 3** | Decision Trees & Ensemble Methods | Tree visualisation, random forests, bagging, boosting, feature importance |
-| **Final Exam** | Agricultural Yield Prediction | End-to-end ML pipeline, statistical interpretation, regularisation tuning |
+| **Week 3** | Decision Trees & Ensemble Methods | Recursive binary splitting, random forests, bagging, feature importance |
+| **Final Exam** | Agricultural Yield Prediction | End-to-end ML pipeline, SQL ingestion, OOP data processor, pytest, Ridge/LASSO tuning |
+
+### Module 2: Classification — COMPLETED
+
+| Week | Topic | Key Skills |
+|------|-------|-----------|
+| **Week 5** | Logistic Regression & Binary Classification | Sigmoid function, confusion matrix, precision/recall/F1, RFE, GridSearchCV |
+| **Week 6** | Natural Language Processing | Text preprocessing, Bag-of-Words, n-grams, CountVectorizer, chi-squared testing |
+| **Week 7** | Decision Trees, SVMs & KNN | Kernel trick, hyperplane visualisation, GridSearchCV tuning, distance metrics |
+
+---
 
 ## Featured Projects
 
 ### Agricultural Yield Prediction Pipeline
-*Location: `Linear_regression_final_exam/`*
+`Linear_regression_final_exam/`
 
-A complete machine learning solution for predicting crop yields:
-- **Data Ingestion**: SQLite database integration with SQLAlchemy
-- **Data Processing**: OOP-based pipeline with configurable parameters
-- **Feature Engineering**: Dummy encoding, weather data integration
-- **Model Building**: OLS, Ridge, and LASSO regression
-- **Validation**: pytest test suite for data quality assurance
+A complete ML solution for predicting crop yields from soil and weather data:
+- **Data Ingestion**: SQLite database via SQLAlchemy
+- **Data Processing**: Configurable OOP pipeline with logging
+- **Modelling**: OLS, Ridge, and LASSO regression with statsmodels and sklearn
+- **Testing**: pytest suite for data quality validation
 
-### Key Techniques Demonstrated
-```python
-# Example: Building a regularised regression model
-from sklearn.linear_model import Ridge, Lasso
-from sklearn.preprocessing import StandardScaler
+### Breast Cancer Malignancy Classifier
+`week-05-logistic-regression/`
 
-scaler = StandardScaler()
-X_scaled = scaler.fit_transform(X_train)
+Binary classification on 30 clinical features to distinguish malignant from benign tumours:
+- Feature selection with RFE narrowed down the most predictive features
+- Achieved **98% accuracy** with logistic regression + StandardScaler
+- Evaluated with precision, recall, F1-score — not just accuracy
 
-ridge_model = Ridge(alpha=1.0)
-ridge_model.fit(X_scaled, y_train)
-```
+### MBTI Personality NLP Analysis
+`week-06-natural-language-processing/`
+
+NLP pipeline on 316,548 social media posts to extract personality-linked language patterns:
+- Full preprocessing: URL stripping, tokenisation, stop word removal
+- Chi-squared testing confirmed: introverts use "I" more; extroverts use "you" more
+- CountVectorizer tuning reduced 81,268 unique words to 18,193 meaningful features
+
+### SVM Decision Boundary Visualisation
+`week-07-decision-trees-SVM-KNN/`
+
+Demonstrated the kernel trick's power on non-linearly separable data:
+- Linear SVM accuracy: **61%** — fails on doughnut-shaped data
+- RBF kernel SVM accuracy: **98%** — kernel trick handles non-linear geometry perfectly
+
+---
 
 ## Technical Skills Matrix
 
@@ -76,45 +107,44 @@ ridge_model.fit(X_scaled, y_train)
 |----------|-------------|
 | **Languages** | Python 3.x |
 | **ML Libraries** | scikit-learn, statsmodels |
+| **NLP** | NLTK, CountVectorizer |
 | **Data Processing** | pandas, numpy |
 | **Visualisation** | matplotlib, seaborn |
 | **Database** | SQLite, SQLAlchemy |
 | **Testing** | pytest |
 | **Version Control** | Git, GitHub |
 
+---
+
 ## Model Performance Metrics Covered
 
-- **R-squared (R²)**: Coefficient of determination
-- **Mean Squared Error (MSE)**: Average squared residuals
-- **Root Mean Squared Error (RMSE)**: Interpretable error metric
-- **F-statistic**: Overall model significance
-- **p-values**: Individual coefficient significance
-- **VIF**: Variance Inflation Factor for multicollinearity
+**Regression**: R², MSE, RMSE, F-statistic, p-values, VIF (multicollinearity)
 
-## What I Can Do
-
-1. **Build Predictive Models**: From simple linear regression to complex ensemble methods
-2. **Process Real-World Data**: SQL ingestion, cleaning, transformation, and validation
-3. **Select Optimal Features**: Using correlation analysis, p-values, and variance thresholds
-4. **Prevent Overfitting**: Through regularisation (Ridge/LASSO) and ensemble techniques
-5. **Interpret Results**: Statistical significance, coefficient meaning, model diagnostics
-6. **Write Production Code**: Modular, tested, and well-documented Python code
-
-## Continuous Learning
-
-This repository is actively updated as I progress through:
-- [ ] Classification algorithms
-- [ ] Clustering techniques
-- [ ] Neural networks & deep learning
-- [ ] Natural language processing
-- [ ] Computer vision
-
-## Connect With Me
-
-I'm actively seeking opportunities in data science and machine learning. Feel free to explore my code and reach out!
+**Classification**: Accuracy, Precision, Recall, F1-score, AUC-ROC, Confusion Matrix
 
 ---
 
-**Last Updated**: February 2026
+## What I Can Do
 
-*This repository is part of the ALX Machine Learning Track, demonstrating practical implementation of machine learning algorithms and data engineering best practices.*
+1. **Build & evaluate predictive models** — from simple linear regression to multi-class SVMs
+2. **Process real-world messy data** — SQL ingestion, cleaning, feature engineering, validation
+3. **Handle text data** — from raw strings to model-ready numerical feature matrices
+4. **Select and tune models** — GridSearchCV, regularisation, RFE, cross-validation
+5. **Interpret results clearly** — statistical significance, confusion matrices, coefficient analysis
+6. **Write production-quality code** — modular, tested, logged, and documented Python
+
+---
+
+## Continuous Learning
+
+- [ ] Unsupervised Learning (Clustering, PCA, Dimensionality Reduction)
+- [ ] Neural Networks & Deep Learning
+- [ ] Time Series Analysis
+- [ ] Advanced NLP (TF-IDF, Word Embeddings)
+- [ ] Computer Vision
+
+---
+
+**Last Updated**: March 2026
+
+*Part of the ALX Machine Learning Track — documenting practical implementation of ML algorithms, statistical methods, and data engineering best practices.*
